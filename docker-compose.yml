@@ -1,0 +1,16 @@
+services:
+  dbsm-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${APP_PORT:-8000}:${APP_PORT:-8000}"
+    environment:
+      APP_HOST: "${APP_HOST:-0.0.0.0}"
+      APP_PORT: "${APP_PORT:-8000}"
+      DATA_DIR: "${DATA_DIR:-/app/data}"
+      DEBUG: "${DEBUG:-false}"
+    volumes:
+      - ./data:${DATA_DIR:-/app/data}:ro
+    restart: unless-stopped
+
